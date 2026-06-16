@@ -1,0 +1,25 @@
+//Importando biblioteca do ServoMotor
+#include <Servo.h>
+
+//Instanciando um objeto chamado Servo
+Servo servo;
+
+//Crio uma função que inicializa os pinos e componentes
+void setup (){
+  Serial.begin(9600); //Velocidade de comunicação
+  servo.attach(3); //Pino aonde ligamos o ServoMotor
+}
+
+//crio uma função que se repete infinitamente 
+void loop (){
+  for (int posicao = 90; posicao <= 180 ; posicao ++){
+  servo.write(posicao);
+  Serial.println(posicao);
+  delay(100);
+  }
+//Fazer andar no sentido contrario
+ for (int posicao = 180; posicao <= 0 ; posicao --){
+  servo.write(posicao);
+  delay(100);
+  }
+}
